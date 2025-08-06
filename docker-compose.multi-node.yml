@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  frontend-dev-multi:
+    build:
+      context: .
+      dockerfile: Dockerfile.multi-node
+    container_name: frontend-dev-multi-container
+    ports:
+      # Vue开发服务器端口
+      - "8080:8080"
+      # React开发服务器端口
+      - "3000:3000"
+      - "3001:3001"
+      # Angular开发服务器端口
+      - "4200:4200"
+      # Vite开发服务器端口
+      - "5173:5173"
+      # UniApp开发服务器端口
+      - "8081:8081"
+      - "8082:8082"
+    volumes:
+      # 挂载当前目录到容器
+      - .:/app
+      # 挂载node_modules缓存
+      - node_modules_cache:/app/node_modules
+      # 挂载npm缓存
+      - npm_cache:/root/.npm
+      # 挂载yarn缓存
+      - yarn_cache:/root/.yarn
+      # 挂载Node.js版本缓存
+      - node_versions:/usr/local/n/versions
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+      - FAST_REFRESH=true
+    stdin_open: true
+    tty: true
+    working_dir: /app
+    command: sh
+
+volumes:
+  node_modules_cache:
+  npm_cache:
+  yarn_cache:
+  node_versions: 
